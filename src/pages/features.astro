@@ -1,0 +1,146 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const categories = [
+    {
+        name: 'Combat',
+        icon: '&#x2694;',
+        color: 'from-red-500/20 to-red-600/5',
+        borderColor: 'border-red-500/20 hover:border-red-500/40',
+        modules: [
+            { name: 'Kill Aura', description: 'Automatically attacks nearby entities within a configurable range' },
+            { name: 'Reach', description: 'Extends your attack reach distance beyond the default range' },
+            { name: 'Auto Crystal', description: 'Automated end crystal placement and detonation for PvP' },
+            { name: 'Velocity', description: 'Reduces or cancels knockback taken from attacks and explosions' },
+            { name: 'Auto Totem', description: 'Automatically places totems of undying in your offhand' },
+            { name: 'Criticals', description: 'Ensures every hit is a critical hit for maximum damage output' }
+        ]
+    },
+    {
+        name: 'Visual',
+        icon: '&#x1F441;',
+        color: 'from-purple-500/20 to-purple-600/5',
+        borderColor: 'border-purple-500/20 hover:border-purple-500/40',
+        modules: [
+            { name: 'ESP', description: 'Renders boxes, tracers, and nametags for players and entities' },
+            { name: 'Chest ESP', description: 'Highlights all storage containers including chests and shulkers' },
+            { name: 'Nametags', description: 'Enhanced nametags with health, armor, and held item info' },
+            { name: 'Tracers', description: 'Draws lines from your crosshair to entities and players' },
+            { name: 'Fullbright', description: 'Maximum brightness everywhere, eliminating dark areas' },
+            { name: 'Custom Crosshair', description: 'Customizable crosshair with gap, color, and style options' }
+        ]
+    },
+    {
+        name: 'Exploration',
+        icon: '&#x1F5FA;',
+        color: 'from-cyan-500/20 to-cyan-600/5',
+        borderColor: 'border-cyan-500/20 hover:border-cyan-500/40',
+        modules: [
+            { name: 'Base Finder', description: 'Detects player-made structures and bases in loaded chunks' },
+            { name: 'Chunk Trail', description: 'Marks visited and unvisited chunks for systematic exploration' },
+            { name: 'Seed Finder', description: 'Advanced seed calculation from gathered world data points' },
+            { name: 'Coordinate Logger', description: 'Saves important locations with custom labels and categories' },
+            { name: 'Portal Finder', description: 'Locates nether portals and strongholds within render distance' },
+            { name: 'Waypoints', description: 'Create and share waypoints visible in-game with distance info' }
+        ]
+    },
+    {
+        name: 'Utility',
+        icon: '&#x1F527;',
+        color: 'from-amber-500/20 to-amber-600/5',
+        borderColor: 'border-amber-500/20 hover:border-amber-500/40',
+        modules: [
+            { name: 'Auto Fish', description: 'Automated fishing with configurable timing and cast delay' },
+            { name: 'Auto Mine', description: 'Mines targeted blocks automatically in configurable patterns' },
+            { name: 'Inventory Manager', description: 'Sorts, cleans, and organizes your inventory automatically' },
+            { name: 'Chat Manager', description: 'Chat filter, anti-spam, and custom chat formatting' },
+            { name: 'Auto Disconnect', description: 'Disconnects when health drops below a configurable threshold' },
+            { name: 'Baritone Integration', description: 'Full integration with Baritone pathfinding for automation' }
+        ]
+    },
+    {
+        name: 'Click GUI',
+        icon: '&#x1F5B1;',
+        color: 'from-green-500/20 to-green-600/5',
+        borderColor: 'border-green-500/20 hover:border-green-500/40',
+        modules: [
+            { name: 'Draggable Panels', description: 'Fully draggable and resizable module panels' },
+            { name: 'Search Function', description: 'Quickly find any module with real-time search filtering' },
+            { name: 'Keybind Manager', description: 'Assign custom keybinds to any module or macro' },
+            { name: 'Config Profiles', description: 'Save and load multiple configuration profiles instantly' },
+            { name: 'Theme System', description: 'Customize colors, fonts, and GUI appearance' },
+            { name: 'HUD Editor', description: 'Drag-and-drop HUD elements with snap-to-grid alignment' }
+        ]
+    },
+    {
+        name: 'Performance',
+        icon: '&#x1F680;',
+        color: 'from-blue-500/20 to-blue-600/5',
+        borderColor: 'border-blue-500/20 hover:border-blue-500/40',
+        modules: [
+            { name: 'FPS Boost', description: 'Rendering optimizations for significant FPS improvements' },
+            { name: 'Chunk Optimization', description: 'Optimized chunk loading and rendering pipeline' },
+            { name: 'Memory Manager', description: 'Intelligent memory allocation and garbage collection tuning' },
+            { name: 'Entity Culling', description: 'Skips rendering of entities not visible to the player' },
+            { name: 'Particle Control', description: 'Fine-grained control over particle rendering and limits' },
+            { name: 'Server Optimizer', description: 'Packet optimization and connection stability improvements' }
+        ]
+    }
+];
+---
+
+<Layout title="Features">
+    <!-- Hero -->
+    <section class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+        <div class="hero-orb hero-orb-purple w-[400px] h-[400px] -top-48 left-1/2 -translate-x-1/2 absolute"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">
+                All <span class="gradient-text">Features</span>
+            </h1>
+            <p class="text-text-muted text-lg sm:text-xl max-w-2xl mx-auto">
+                Over 50 modules organized into categories. Every feature is configurable and designed for performance.
+            </p>
+        </div>
+    </section>
+
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Categories -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 sm:space-y-20">
+        {categories.map((category) => (
+            <div>
+                <div class="flex items-center gap-3 mb-8">
+                    <span class="text-3xl" set:html={category.icon} />
+                    <h2 class="text-2xl sm:text-3xl font-bold text-white">{category.name}</h2>
+                    <span class="text-sm text-text-muted bg-surface px-3 py-1 rounded-full border border-border">
+                        {category.modules.length} modules
+                    </span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {category.modules.map((mod) => (
+                        <div class={`glass-card p-5 sm:p-6 ${category.borderColor}`}>
+                            <h4 class="text-white font-semibold mb-2">{mod.name}</h4>
+                            <p class="text-text-muted text-sm leading-relaxed">{mod.description}</p>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        ))}
+    </section>
+
+    <!-- CTA -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mx-auto text-center glass-card p-10 sm:p-14">
+            <h2 class="text-2xl sm:text-3xl font-bold mb-4">
+                Ready to Try <span class="gradient-text">All Features</span>?
+            </h2>
+            <p class="text-text-muted mb-8">Download Krypton Client and unlock every module for free.</p>
+            <a href="/download" class="btn btn-primary btn-lg">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+                Download Now
+            </a>
+        </div>
+    </section>
+</Layout>

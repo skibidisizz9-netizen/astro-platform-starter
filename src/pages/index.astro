@@ -1,19 +1,226 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
 
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
+const features = [
+    {
+        icon: '&#x1F441;',
+        title: 'ESP',
+        description: 'See players, mobs, and entities through walls with customizable colors and rendering options.'
+    },
+    {
+        icon: '&#x1F4E6;',
+        title: 'Chest ESP',
+        description: 'Locate chests, ender chests, shulker boxes, and other storage containers instantly.'
+    },
+    {
+        icon: '&#x1F3E0;',
+        title: 'Base Finder',
+        description: 'Advanced algorithms to detect player-made structures and hidden bases in loaded chunks.'
+    },
+    {
+        icon: '&#x26A1;',
+        title: 'Donut SMP Optimized',
+        description: 'Specifically tuned and tested for optimal performance on Donut SMP servers.'
+    },
+    {
+        icon: '&#x1F6E1;',
+        title: 'Undetectable Design',
+        description: 'Built from the ground up with anti-detection measures to keep your account safe.'
+    },
+    {
+        icon: '&#x1F680;',
+        title: 'High Performance',
+        description: 'Minimal FPS impact with optimized rendering pipeline and efficient resource usage.'
+    }
+];
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Home">
+    <!-- Hero Section -->
+    <section class="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
+        <!-- Background orbs -->
+        <div class="hero-orb hero-orb-purple w-[500px] h-[500px] -top-48 -left-48 absolute animate-float"></div>
+        <div class="hero-orb hero-orb-cyan w-[400px] h-[400px] -bottom-32 -right-32 absolute animate-float" style="animation-delay: -3s;"></div>
+        <div class="hero-orb hero-orb-purple w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute" style="opacity: 0.5;"></div>
+
+        <div class="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
+            <!-- Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-surface mb-8 animate-fade-in">
+                <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                <span class="text-sm text-text-muted">v1.0 Now Available</span>
+            </div>
+
+            <!-- Title -->
+            <h1 class="text-5xl sm:text-6xl lg:text-8xl font-black mb-6 animate-slide-up" style="animation-delay: 0.1s;">
+                <span class="gradient-text glow-text">Krypton</span>
+                <br />
+                <span class="text-white">Client</span>
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="text-lg sm:text-xl lg:text-2xl text-text-muted mb-10 max-w-2xl mx-auto animate-slide-up" style="animation-delay: 0.2s;">
+                Advanced Minecraft Utility Client
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-slide-up" style="animation-delay: 0.3s;">
+                <a href="/download" class="btn btn-primary btn-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download Now
+                </a>
+                <a href="#" class="btn btn-outline btn-lg">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 00-5.487 0 12.64 12.64 0 00-.617-1.25.077.077 0 00-.079-.037A19.736 19.736 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-.892.077.077 0 01-.008-.128 10.2 10.2 0 00.372-.292.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.01c.12.098.246.198.373.292a.077.077 0 01-.006.127 12.299 12.299 0 01-1.873.892.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.028 19.839 19.839 0 006.002-3.03.077.077 0 00.032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.03z" />
+                    </svg>
+                    Join Discord
+                </a>
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-6 sm:gap-8 mt-16 sm:mt-20 animate-slide-up" style="animation-delay: 0.4s;">
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold gradient-text">10K+</div>
+                    <div class="text-text-muted text-xs sm:text-sm mt-1">Downloads</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold gradient-text">50+</div>
+                    <div class="text-text-muted text-xs sm:text-sm mt-1">Features</div>
+                </div>
+                <div>
+                    <div class="text-2xl sm:text-3xl font-bold gradient-text">99%</div>
+                    <div class="text-text-muted text-xs sm:text-sm mt-1">Uptime</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Features Section -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
+                Packed with <span class="gradient-text">Features</span>
+            </h2>
+            <p class="text-text-muted text-lg max-w-2xl mx-auto">
+                Everything you need for the ultimate Minecraft experience, designed for power users.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {features.map((feature, i) => (
+                <div class="glass-card p-6 sm:p-8 group" style={`animation-delay: ${i * 0.1}s;`}>
+                    <div class="text-4xl mb-4 transition-transform duration-300 group-hover:scale-110" set:html={feature.icon} />
+                    <h3 class="text-xl font-bold text-white mb-3">{feature.title}</h3>
+                    <p class="text-text-muted text-sm leading-relaxed">{feature.description}</p>
+                </div>
+            ))}
+        </div>
+
+        <div class="text-center mt-12">
+            <a href="/features" class="btn btn-outline">
+                View All Features
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Section Divider -->
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Why Krypton Section -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+            <div>
+                <h2 class="text-3xl sm:text-4xl font-bold mb-6">
+                    Why Choose <span class="gradient-text">Krypton</span>?
+                </h2>
+                <p class="text-text-muted text-lg mb-8 leading-relaxed">
+                    Built by experienced developers who understand what Minecraft players truly need. Krypton Client combines cutting-edge technology with an intuitive interface.
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="text-text-muted">Regular updates with new features and improvements</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="text-text-muted">Active Discord community with 24/7 support</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="text-text-muted">Optimized for multiple server types and game versions</span>
+                    </li>
+                    <li class="flex items-start gap-3">
+                        <div class="w-6 h-6 rounded-full bg-primary/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-primary-light" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+                        <span class="text-text-muted">Completely free and open to the community</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="relative">
+                <div class="glass-card p-8 sm:p-10 text-center animate-pulse-glow">
+                    <div class="text-7xl sm:text-8xl mb-4">&#x1F48E;</div>
+                    <h3 class="text-2xl font-bold gradient-text mb-2">Krypton Client</h3>
+                    <p class="text-text-muted text-sm">The ultimate utility experience</p>
+                    <div class="mt-6 flex justify-center gap-6">
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-white">1.20+</div>
+                            <div class="text-xs text-text-muted">MC Version</div>
+                        </div>
+                        <div class="w-px bg-border"></div>
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-white">Free</div>
+                            <div class="text-xs text-text-muted">Forever</div>
+                        </div>
+                        <div class="w-px bg-border"></div>
+                        <div class="text-center">
+                            <div class="text-xl font-bold text-white">0ms</div>
+                            <div class="text-xs text-text-muted">Lag Added</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-4xl mx-auto text-center glass-card p-10 sm:p-16 relative overflow-hidden">
+            <div class="hero-orb hero-orb-purple w-[300px] h-[300px] -top-32 -right-32 absolute"></div>
+            <div class="hero-orb hero-orb-cyan w-[200px] h-[200px] -bottom-24 -left-24 absolute"></div>
+            <div class="relative z-10">
+                <h2 class="text-3xl sm:text-4xl font-bold mb-4">
+                    Ready to Get <span class="gradient-text">Started</span>?
+                </h2>
+                <p class="text-text-muted text-lg mb-8 max-w-xl mx-auto">
+                    Download Krypton Client today and experience Minecraft like never before.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <a href="/download" class="btn btn-primary btn-lg">Download Now</a>
+                    <a href="/community" class="btn btn-outline btn-lg">Join Community</a>
+                </div>
+            </div>
+        </div>
+    </section>
 </Layout>

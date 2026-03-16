@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const screenshots = [
+    {
+        title: 'Click GUI',
+        description: 'Clean, modern click GUI with draggable panels and an intuitive search system.',
+        gradient: 'from-purple-600/30 to-blue-600/30'
+    },
+    {
+        title: 'ESP Module',
+        description: 'Player and entity ESP with customizable colors, boxes, tracers, and nametags.',
+        gradient: 'from-cyan-600/30 to-purple-600/30'
+    },
+    {
+        title: 'Chest ESP',
+        description: 'Storage container highlighting with different colors for each container type.',
+        gradient: 'from-amber-600/30 to-red-600/30'
+    },
+    {
+        title: 'Base Finder',
+        description: 'Intelligent base detection system showing player-made structures in loaded chunks.',
+        gradient: 'from-green-600/30 to-cyan-600/30'
+    },
+    {
+        title: 'HUD Editor',
+        description: 'Fully customizable HUD with drag-and-drop elements and snap-to-grid alignment.',
+        gradient: 'from-pink-600/30 to-purple-600/30'
+    },
+    {
+        title: 'Performance Stats',
+        description: 'Real-time FPS counter, memory usage, and network statistics overlay.',
+        gradient: 'from-blue-600/30 to-indigo-600/30'
+    }
+];
+
+const previews = [
+    {
+        title: 'Smooth Combat Modules',
+        description: 'Experience responsive and configurable combat assistance with our optimized combat suite.',
+        icon: '&#x2694;'
+    },
+    {
+        title: 'Advanced Pathfinding',
+        description: 'Baritone integration allows automated travel, mining, and building with smart pathfinding.',
+        icon: '&#x1F9ED;'
+    },
+    {
+        title: 'Multi-Config System',
+        description: 'Save unlimited configuration profiles and switch between them with a single keybind.',
+        icon: '&#x2699;'
+    }
+];
+---
+
+<Layout title="Showcase">
+    <!-- Hero -->
+    <section class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+        <div class="hero-orb hero-orb-purple w-[400px] h-[400px] -top-48 left-1/2 -translate-x-1/2 absolute"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">
+                <span class="gradient-text">Showcase</span>
+            </h1>
+            <p class="text-text-muted text-lg sm:text-xl max-w-2xl mx-auto">
+                See Krypton Client in action. Explore the UI, modules, and features.
+            </p>
+        </div>
+    </section>
+
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Screenshots Grid -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
+                UI <span class="gradient-text">Screenshots</span>
+            </h2>
+            <p class="text-text-muted text-lg">A look at Krypton Client's interface and modules.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {screenshots.map((screenshot) => (
+                <div class="glass-card overflow-hidden group">
+                    <!-- Placeholder screenshot area -->
+                    <div class={`aspect-video bg-gradient-to-br ${screenshot.gradient} flex items-center justify-center relative`}>
+                        <div class="text-5xl opacity-40 group-hover:opacity-60 transition-opacity duration-300">&#x1F3AE;</div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-white font-semibold mb-2">{screenshot.title}</h3>
+                        <p class="text-text-muted text-sm leading-relaxed">{screenshot.description}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Feature Previews -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
+                Feature <span class="gradient-text">Previews</span>
+            </h2>
+            <p class="text-text-muted text-lg">Highlights of what makes Krypton Client special.</p>
+        </div>
+
+        <div class="space-y-6">
+            {previews.map((preview) => (
+                <div class="glass-card p-6 sm:p-8 flex flex-col sm:flex-row items-start gap-5">
+                    <div class="w-14 h-14 rounded-xl bg-gradient-to-br from-primary/20 to-accent/20 border border-border flex items-center justify-center flex-shrink-0">
+                        <span class="text-2xl" set:html={preview.icon} />
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-2">{preview.title}</h3>
+                        <p class="text-text-muted leading-relaxed">{preview.description}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+
+    <!-- Video Section -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
+                See it in <span class="gradient-text">Action</span>
+            </h2>
+        </div>
+
+        <div class="glass-card aspect-video flex items-center justify-center relative overflow-hidden">
+            <div class="hero-orb hero-orb-purple w-[300px] h-[300px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 absolute"></div>
+            <div class="relative z-10 text-center">
+                <div class="w-20 h-20 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center mx-auto mb-4 hover:bg-primary/30 transition-colors cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-primary-light ml-1" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" />
+                    </svg>
+                </div>
+                <p class="text-text-muted text-sm">Coming Soon</p>
+            </div>
+        </div>
+    </section>
+</Layout>

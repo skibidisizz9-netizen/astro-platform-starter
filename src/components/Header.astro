@@ -1,30 +1,117 @@
 ---
-import Logo from '../components/Logo.astro';
-
 const navItems = [
     { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Features', href: '/features' },
+    { linkText: 'Download', href: '/download' },
+    { linkText: 'Showcase', href: '/showcase' },
+    { linkText: 'Community', href: '/community' }
 ];
+
+const currentPath = Astro.url.pathname;
 ---
 
-<nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
-        <Logo />
-    </a>
-    {
-        !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
+<header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="main-header">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <nav class="flex items-center justify-between h-16 sm:h-20">
+            <!-- Logo -->
+            <a href="/" class="logo-link flex items-center gap-2 no-underline group">
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-lg bg-gradient-to-br from-primary to-accent flex items-center justify-center font-bold text-white text-lg sm:text-xl transition-shadow duration-300 group-hover:shadow-[0_0_20px_rgba(139,92,246,0.5)]">
+                    K
+                </div>
+                <span class="text-lg sm:text-xl font-bold text-white tracking-tight">
+                    Krypton<span class="text-primary-light">Client</span>
+                </span>
+            </a>
+
+            <!-- Desktop Nav -->
+            <ul class="hidden md:flex items-center gap-1">
                 {navItems.map((item) => (
                     <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
+                        <a
+                            href={item.href}
+                            class:list={[
+                                'nav-link px-4 py-2 rounded-lg text-sm font-medium no-underline transition-all duration-300',
+                                currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+                                    ? 'text-white bg-primary/20 shadow-[0_0_15px_rgba(139,92,246,0.15)]'
+                                    : 'text-text-muted hover:text-white hover:bg-white/5'
+                            ]}
+                        >
                             {item.linkText}
                         </a>
                     </li>
                 ))}
             </ul>
-        )
-    }
-</nav>
+
+            <!-- Mobile menu button -->
+            <button
+                class="md:hidden flex flex-col gap-1.5 p-2 text-text-muted hover:text-white transition-colors"
+                id="mobile-menu-btn"
+                aria-label="Toggle menu"
+            >
+                <span class="block w-6 h-0.5 bg-current transition-transform duration-300" id="bar1"></span>
+                <span class="block w-6 h-0.5 bg-current transition-opacity duration-300" id="bar2"></span>
+                <span class="block w-6 h-0.5 bg-current transition-transform duration-300" id="bar3"></span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="md:hidden hidden" id="mobile-menu">
+        <div class="px-4 pb-4 pt-2 border-t border-border bg-[#050507]/95 backdrop-blur-xl">
+            <ul class="flex flex-col gap-1">
+                {navItems.map((item) => (
+                    <li>
+                        <a
+                            href={item.href}
+                            class:list={[
+                                'nav-link block px-4 py-3 rounded-lg text-sm font-medium no-underline transition-all duration-300',
+                                currentPath === item.href || (item.href !== '/' && currentPath.startsWith(item.href))
+                                    ? 'text-white bg-primary/20'
+                                    : 'text-text-muted hover:text-white hover:bg-white/5'
+                            ]}
+                        >
+                            {item.linkText}
+                        </a>
+                    </li>
+                ))}
+            </ul>
+        </div>
+    </div>
+</header>
+
+<!-- Spacer for fixed header -->
+<div class="h-16 sm:h-20"></div>
+
+<script>
+    // Mobile menu toggle
+    const btn = document.getElementById('mobile-menu-btn');
+    const menu = document.getElementById('mobile-menu');
+    const bar1 = document.getElementById('bar1');
+    const bar2 = document.getElementById('bar2');
+    const bar3 = document.getElementById('bar3');
+    let isOpen = false;
+
+    btn?.addEventListener('click', () => {
+        isOpen = !isOpen;
+        menu?.classList.toggle('hidden');
+        if (isOpen) {
+            bar1!.style.transform = 'rotate(45deg) translate(4px, 4px)';
+            bar2!.style.opacity = '0';
+            bar3!.style.transform = 'rotate(-45deg) translate(4px, -4px)';
+        } else {
+            bar1!.style.transform = '';
+            bar2!.style.opacity = '';
+            bar3!.style.transform = '';
+        }
+    });
+
+    // Header scroll effect
+    const header = document.getElementById('main-header');
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+            header?.classList.add('bg-[#050507]/80', 'backdrop-blur-xl', 'border-b', 'border-border');
+        } else {
+            header?.classList.remove('bg-[#050507]/80', 'backdrop-blur-xl', 'border-b', 'border-border');
+        }
+    });
+</script>
