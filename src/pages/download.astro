@@ -1,0 +1,162 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const installSteps = [
+    {
+        step: 1,
+        title: 'Download Krypton Client',
+        description: 'Click the download button below to get the latest version of Krypton Client (.jar file).'
+    },
+    {
+        step: 2,
+        title: 'Install Minecraft Forge / Fabric',
+        description: 'Make sure you have Minecraft Forge or Fabric loader installed for your Minecraft version (1.20+).'
+    },
+    {
+        step: 3,
+        title: 'Place in Mods Folder',
+        description: 'Move the downloaded .jar file to your Minecraft mods folder (usually .minecraft/mods/).'
+    },
+    {
+        step: 4,
+        title: 'Launch Minecraft',
+        description: 'Start Minecraft with the Forge/Fabric profile. Krypton Client will load automatically.'
+    },
+    {
+        step: 5,
+        title: 'Open the GUI',
+        description: 'Press Right Shift in-game to open the Krypton Client click GUI. Configure your modules and enjoy!'
+    }
+];
+
+const requirements = [
+    { label: 'Minecraft Version', value: '1.20 - 1.21.x' },
+    { label: 'Mod Loader', value: 'Forge / Fabric' },
+    { label: 'Java Version', value: 'Java 17+' },
+    { label: 'RAM', value: '4 GB minimum' },
+    { label: 'OS', value: 'Windows / macOS / Linux' }
+];
+---
+
+<Layout title="Download">
+    <!-- Hero -->
+    <section class="relative py-20 sm:py-28 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+        <div class="hero-orb hero-orb-purple w-[400px] h-[400px] -top-48 left-1/2 -translate-x-1/2 absolute"></div>
+        <div class="hero-orb hero-orb-cyan w-[300px] h-[300px] bottom-0 -right-32 absolute"></div>
+        <div class="relative z-10 max-w-3xl mx-auto">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black mb-6">
+                <span class="gradient-text">Download</span> Krypton
+            </h1>
+            <p class="text-text-muted text-lg sm:text-xl mb-10 max-w-xl mx-auto">
+                Get the latest version of Krypton Client. Free forever.
+            </p>
+
+            <!-- Download Card -->
+            <div class="glass-card p-8 sm:p-10 max-w-lg mx-auto animate-pulse-glow">
+                <div class="text-5xl mb-4">&#x1F4E5;</div>
+                <h3 class="text-xl font-bold text-white mb-1">Krypton Client v1.0.0</h3>
+                <p class="text-text-muted text-sm mb-6">Latest stable release &bull; Forge & Fabric</p>
+
+                <a href="#" class="btn btn-primary btn-lg w-full justify-center mb-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download v1.0.0
+                </a>
+
+                <div class="flex items-center justify-center gap-4 text-xs text-text-muted">
+                    <span>Size: ~2.5 MB</span>
+                    <span>&bull;</span>
+                    <span>Format: .jar</span>
+                    <span>&bull;</span>
+                    <span>MC 1.20+</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider mx-4 sm:mx-8"></div>
+
+    <!-- Version Info -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Changelog -->
+            <div class="glass-card p-6 sm:p-8">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <span>&#x1F4CB;</span> Changelog - v1.0.0
+                </h3>
+                <ul class="space-y-3">
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Initial release with 50+ modules</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Full ESP system with customizable rendering</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Advanced Base Finder algorithm</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Click GUI with drag-and-drop panels</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Donut SMP optimization profile</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">HUD editor with snap-to-grid</span>
+                    </li>
+                    <li class="flex items-start gap-2">
+                        <span class="text-green-400 text-sm mt-0.5">+</span>
+                        <span class="text-text-muted text-sm">Performance optimizations for 200+ FPS</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- System Requirements -->
+            <div class="glass-card p-6 sm:p-8">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <span>&#x1F5A5;</span> System Requirements
+                </h3>
+                <div class="space-y-4">
+                    {requirements.map((req) => (
+                        <div class="flex items-center justify-between py-2 border-b border-border last:border-0">
+                            <span class="text-text-muted text-sm">{req.label}</span>
+                            <span class="text-white text-sm font-medium">{req.value}</span>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="section-divider mx-4 sm:mx-8" id="install"></div>
+
+    <!-- Installation Guide -->
+    <section class="py-16 sm:py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-bold mb-4">
+                Installation <span class="gradient-text">Guide</span>
+            </h2>
+            <p class="text-text-muted text-lg">Get up and running in 5 simple steps.</p>
+        </div>
+
+        <div class="space-y-6">
+            {installSteps.map((step) => (
+                <div class="glass-card p-6 flex items-start gap-5">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-accent flex items-center justify-center flex-shrink-0 text-white font-bold">
+                        {step.step}
+                    </div>
+                    <div>
+                        <h4 class="text-white font-semibold mb-1">{step.title}</h4>
+                        <p class="text-text-muted text-sm leading-relaxed">{step.description}</p>
+                    </div>
+                </div>
+            ))}
+        </div>
+    </section>
+</Layout>
